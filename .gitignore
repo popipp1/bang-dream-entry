@@ -1,0 +1,6 @@
+.env
+.env.*
+*.jsonl
+*.wiki
+.cache/
+node_modules/
