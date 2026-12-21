@@ -9,24 +9,22 @@ node scripts/lint-entry.mjs '草稿.wiki' --type single
 
 校验脚本只读。退出码 0 表示没有发现静态错误，1 表示发现错误，2 表示参数、文件或语料问题。提示不阻断交付。它检查常用嵌套模板、内链、ref、重复参数和类型，按本地源码检查主要信息框的直接参数。未收录的模板、动态参数、年份、导航盒、歌词对齐和资料缺项需人工判断。合并页用多个信息框校验。复杂解析函数、扩展标签、动态模板名和 Lua 不能仅靠静态检查判定。无语料时仍能做结构检查。
 
-## 在线预览
+## 在线预览和提交
 
-使用 `moegirlpedia-mediawiki-api parse-wikitext`。仅对适合提交给萌百预览的内容使用。以下 PowerShell 示例在独立子进程执行，已有变量优先，缺项从 Windows 用户级临时读取。不要输出变量值、写入文件或修改持久环境。受限进程可能看不到用户变量，不能据此断定未配置。
+先阅读同级 [moegirl-api](../../moegirl-api/SKILL.md) 的登录与写入说明。以下命令在 bang-dream-entry 目录执行，草稿可用绝对路径。预览、红链和差异检查会将全文发给萌百，限适合在线处理的内容。
 
 ```powershell
-foreach ($key in 'MOEGIRLPEDIA_USERNAME','MOEGIRLPEDIA_BOT_PASSWORD') {
-    if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($key,'Process'))) {
-        $value = [Environment]::GetEnvironmentVariable($key,'User')
-        if ([string]::IsNullOrWhiteSpace($value)) { throw "缺少用户变量 $key" }
-        [Environment]::SetEnvironmentVariable($key,$value,'Process')
-        Clear-Variable value
-    }
-}
-$wiki = Get-Content -Raw -Encoding UTF8 -LiteralPath '草稿.wiki'
-moegirlpedia-mediawiki-api parse-wikitext $wiki --title '实际条目名'
+node scripts/moegirl.mjs search --query '目标名称'
+node scripts/moegirl.mjs get --title '实际条目名'
+node scripts/moegirl.mjs preview --title '实际条目名' --file '草稿.wiki'
+node scripts/moegirl.mjs links --title '实际条目名' --file '草稿.wiki'
 ```
 
-检查展开后的字段、红链、分类、脚注、表格、歌词及错误提示。若命令行长度、网络或权限限制导致无法完整解析，说明未覆盖的部分。不要将部分片段预览记录为全文通过。
+检查展开后的字段、红链、分类、脚注、表格、歌词及错误。若预览受限，说明未覆盖部分。离线时仍可交付本地草稿。
+
+- 新建时核对同名页、消歧义、合并页与重定向，再用 `node scripts/moegirl.mjs create --title '实际条目名' --file '草稿.wiki' --summary '新建单曲条目'` 预检。
+- 修改前从 get 记录原始 base，用 `node scripts/moegirl.mjs diff --title '实际条目名' --file '草稿.wiki' --base 123` 核对全文，再用相同参数将 diff 换成 update 并加 --summary。123 需替换成实际初始修订号。冲突时重新合并。
+- 只有用户明确要求发布时才在 create 或 update 命令末尾加 `--publish`。核对并返回修订号和链接。dryRun 仅表示预检。上传图片需用户单独授权。
 
 ## 技能维护
 

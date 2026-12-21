@@ -17,3 +17,17 @@ git clone https://github.com/popipp1/bang-dream-entry.git ~/.agents/skills/bang-
 使用 Node.js 运行 [scripts](scripts/) 下的脚本。查找范例需要自行准备本地语料，可通过环境变量 BANG_DREAM_CORPUS 指定语料目录。具体命令见 [校验说明](references/validation.md)。
 
 仓库不包含本地语料、账号配置或编辑记录。发布条目前请核对来源并检查预览。
+
+## 在线查询与编辑
+
+离线检索和校验可独立使用。在线查询、预览、红链检查、差异比较和提交编辑需要同级安装 [moegirl-api](https://github.com/popipp1/moegirl-api) 和 Node.js 22 或更高版本。
+
+```sh
+git clone https://github.com/popipp1/moegirl-api.git ~/.agents/skills/moegirl-api
+cd ~/.agents/skills/moegirl-api
+npm ci --ignore-scripts
+cd ../bang-dream-entry
+node scripts/moegirl.mjs --help
+```
+
+按 [登录说明](https://github.com/popipp1/moegirl-api#安装) 配置机器人密码。在线预览会将草稿发送给萌娘百科。写入默认只预检，仅在用户明确授权后提交。

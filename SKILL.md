@@ -7,6 +7,10 @@ description: 编写与改写萌娘百科《BanG Dream!》系列条目，覆盖�
 
 按萌娘百科《BanG Dream!》专题的既有体例撰写条目。四类条目的信息框、章节顺序和配套模板各不相同，**不要凭通用 wiki 经验套用**——本专题有一整套自研模板。
 
+## 在线操作
+
+读取、在线预览和提交使用同级的 [moegirl-api](../moegirl-api/SKILL.md)，通过 `node scripts/moegirl.mjs --help` 查看命令。先用 search 查重，再用 get 核对精确标题和重定向。改写时保留初始 base 与全文，按[成稿检查](references/validation.md)核对差异。用户明确要求发布时才提交对应页面。离线写稿、范例检索和静态检查不依赖在线技能。
+
 ## 先定对象，再查范例
 
 1. 确认用户要新建、补写还是校订。先查同名页、重定向、消歧义、专题导航盒红链和已有合并章节。改写前读原文，保留有据内容及已有锚点。真人和乐队不套虚构角色信息栏，查独立人物或团体范例。
@@ -21,7 +25,7 @@ node scripts/find-examples.mjs --type single --band 'MyGO!!!!!' --year 2026 --li
 node scripts/lint-entry.mjs '草稿.wiki' --type single
 ```
 
-类型依次为 `character`、`song`、`single`、`album`、`live`。语料默认取用户主目录下的 `bang-dream-corpus`，其次是当前目录的 `.cache/bang-dream`。可用 `--corpus` 或 `BANG_DREAM_CORPUS` 指定根目录。快照日期与规模见语料 README.md 和 refresh-report.json。索引 pages.jsonl 中 `namespace === 0` 为条目，按 `file` 读原文，名称以 `title` 为准，勿从转义文件名反推 `*` 或 `/`。无语料时用 `moegirlpedia-mediawiki-api get-page "标题"` 或内置骨架，并注明检查范围。
+类型依次为 `character`、`song`、`single`、`album`、`live`。语料默认取用户主目录下的 `bang-dream-corpus`，其次是当前目录的 `.cache/bang-dream`。可用 `--corpus` 或 `BANG_DREAM_CORPUS` 指定根目录。快照日期与规模见语料 README.md 和 refresh-report.json。索引 pages.jsonl 中 `namespace === 0` 为条目，按 `file` 读原文，名称以 `title` 为准，勿从转义文件名反推 `*` 或 `/`。无语料时用 `node scripts/moegirl.mjs get --title "标题"` 或内置骨架，并注明检查范围。
 
 推荐参照的成熟条目：
 
